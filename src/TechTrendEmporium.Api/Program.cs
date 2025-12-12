@@ -118,7 +118,7 @@ builder.Services.AddAuthorization();
 builder.Services.AddCors(o =>
 {
     o.AddPolicy("FrontPolicy", p =>
-        p.WithOrigins("http://localhost:3000", "https://localhost:3000", "https://main.d2yko9vrj6vhwa.amplifyapp.com/")
+        p.WithOrigins("http://localhost:3000", "https://localhost:3000", "https://main.d2yko9vrj6vhwa.amplifyapp.com")
          .AllowAnyHeader()
          .AllowAnyMethod()
          .AllowCredentials());
