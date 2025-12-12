@@ -122,6 +122,13 @@ builder.Services.AddCors(o =>
          .AllowAnyHeader()
          .AllowAnyMethod()
          .AllowCredentials());
+    
+    // Global CORS policy for AWS Amplify frontend
+    // Allows any origin temporarily - can be restricted to Amplify domain later
+    o.AddPolicy("AllowAll", p =>
+        p.AllowAnyOrigin()
+         .AllowAnyMethod()
+         .AllowAnyHeader());
 });
 
 builder.Services.AddControllers();
@@ -206,7 +213,7 @@ if (forceHttpsRedirect)
         sub => sub.UseHttpsRedirection());
 }
 
-app.UseCors("FrontPolicy");
+app.UseCors("AllowAll");
 app.UseAuthentication();
 app.UseAuthorization();
 
